@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.kabaddicounter.ScoreViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Team A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{String.valueOf(viewModel.scoreA)}"
+                    android:textSize="48sp" />
+
+                <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+1" android:onClick="@{() -> viewModel.addOneToA()}"/>
+                <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+2" android:onClick="@{() -> viewModel.addTwoToA()}"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Team B" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{String.valueOf(viewModel.scoreB)}"
+                    android:textSize="48sp" />
+
+                <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+1" android:onClick="@{() -> viewModel.addOneToB()}"/>
+                <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+2" android:onClick="@{() -> viewModel.addTwoToB()}"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:onClick="@{() -> viewModel.resetScores()}"
+            android:text="RESET" />
+
+    </LinearLayout>
+</layout>
